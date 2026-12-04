@@ -2,28 +2,53 @@
 <html>
 <head>
     <title>Network Monitor Dashboard</title>
+
     <meta http-equiv="refresh" content="10">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
     <h1>Network Monitor Dashboard</h1>
-
-    <h2>Device Monitoring Results</h2>
+    <p class="subtitle">Real-time Device Monitoring System</p>
 
     {% for device in devices %}
 
-        <h3>Device IP: {{ device.ip }}</h3>
+    <div class="device-card">
 
-        <p>Device Status: {{ device.status }}</p>
+        <h2>Device: {{ device.ip }}</h2>
 
-        {% for port in device.ports %}
-            <p>
-                Port: {{ port.port }}
-                | Status: {{ port.status }}
-            </p>
-        {% endfor %}
+        <p>
+            Device Status:
 
-        <hr>
+            <span class="status {{ 'up' if device.status == 'UP' else 'down' }}">
+                {{ device.status }}
+            </span>
+        </p>
+
+        <div class="port-list">
+
+            <h3>Port Details</h3>
+
+            {% for port in device.ports %}
+
+            <div class="port-item">
+
+                <span>Port {{ port.port }}</span>
+
+                <span class="status {{ 'up' if port.status == 'OPEN' else 'down' }}">
+                    {{ port.status }}
+                </span>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
 
     {% endfor %}
 
