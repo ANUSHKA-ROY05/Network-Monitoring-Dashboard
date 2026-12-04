@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Monitor Dashboard</title>
+    <meta http-equiv="refresh" content="10">
+</head>
+<body>
+
+    <h1>Network Monitor Dashboard</h1>
+
+    <h2>Device Monitoring Results</h2>
+
+    {% for device in devices %}
+
+        <h3>Device IP: {{ device.ip }}</h3>
+
+        <p>Device Status: {{ device.status }}</p>
+
+        {% for port in device.ports %}
+            <p>
+                Port: {{ port.port }}
+                | Status: {{ port.status }}
+            </p>
+        {% endfor %}
+
+        <hr>
+
+    {% endfor %}
+
+</body>
+</html>
