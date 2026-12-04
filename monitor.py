@@ -23,29 +23,35 @@ def check_device(ip):
     else:
         command = ["ping", "-c", "1", "-W", "1", ip]
 
-    result = subprocess.run(
-        command,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL
-    )
+    try:
+        result = subprocess.run(
+            command,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=3
+        )
 
-    return result.returncode == 0
+        return result.returncode == 0
 
+    except (subprocess.TimeoutExpired, OSError):
+        return False
 
 def check_port(ip, port):
     try:
+        if not 1 <= int(port) <= 65535:
+            return "ERROR"
+
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
             sock.settimeout(2)
-            result = sock.connect_ex((ip, port))
+            result = sock.connect_ex((ip, int(port)))
 
             if result == 0:
                 return "OPEN"
 
             return "CLOSED / UNREACHABLE"
 
-    except socket.error:
+    except (socket.error, ValueError, TypeError):
         return "ERROR"
-
 def save_to_csv(results):
 
     log_file = "logs/monitoring.csv"
