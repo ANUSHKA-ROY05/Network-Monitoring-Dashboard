@@ -14,6 +14,29 @@
     <h1>Network Monitor Dashboard</h1>
     <p class="subtitle">Real-time Device Monitoring System</p>
 
+    <div class="stats-container">
+
+    <div class="stat-card">
+        <h3>Total Devices</h3>
+        <p>{{ total_devices }}</p>
+    </div>
+
+    <div class="stat-card online-card">
+        <h3>Online Devices</h3>
+        <p>{{ online_devices }}</p>
+    </div>
+
+    <div class="stat-card offline-card">
+        <h3>Offline Devices</h3>
+        <p>{{ offline_devices }}</p>
+    </div>
+
+</div>
+
+<p class="last-checked">
+    Last Checked: {{ last_checked }}
+</p>
+
     {% for device in devices %}
 
     <div class="device-card">
