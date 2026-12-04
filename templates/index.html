@@ -31,49 +31,91 @@
         <p>{{ offline_devices }}</p>
     </div>
 
-</div>
+    </div>
 
-<p class="last-checked">
-    Last Checked: {{ last_checked }}
-</p>
+    <p class="last-checked">
+        Last Checked: {{ last_checked }}
+    </p>
 
-    {% for device in devices %}
+        {% for device in devices %}
 
-    <div class="device-card">
+        <div class="device-card">
 
-        <h2>Device: {{ device.ip }}</h2>
+            <h2>Device: {{ device.ip }}</h2>
 
-        <p>
-            Device Status:
+            <p>
+                Device Status:
 
-            <span class="status {{ 'up' if device.status == 'UP' else 'down' }}">
-                {{ device.status }}
-            </span>
-        </p>
-
-        <div class="port-list">
-
-            <h3>Port Details</h3>
-
-            {% for port in device.ports %}
-
-            <div class="port-item">
-
-                <span>Port {{ port.port }}</span>
-
-                <span class="status {{ 'up' if port.status == 'OPEN' else 'down' }}">
-                    {{ port.status }}
+                <span class="status {{ 'up' if device.status == 'UP' else 'down' }}">
+                    {{ device.status }}
                 </span>
+            </p>
+
+            <div class="port-list">
+
+                <h3>Port Details</h3>
+
+                {% for port in device.ports %}
+
+                <div class="port-item">
+
+                    <span>Port {{ port.port }}</span>
+
+                    <span class="status {{ 'up' if port.status == 'OPEN' else 'down' }}">
+                        {{ port.status }}
+                    </span>
+
+                </div>
+
+                {% endfor %}
 
             </div>
 
-            {% endfor %}
-
         </div>
 
-    </div>
+        {% endfor %}
 
-    {% endfor %}
+    <div class="device-card">
+
+    <h2>Recent Monitoring History</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>IP Address</th>
+                <th>Device Status</th>
+                <th>Port</th>
+                <th>Port Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for record in history %}
+
+            <tr>
+                <td>{{ record["Timestamp"] }}</td>
+                <td>{{ record["IP Address"] }}</td>
+                <td>{{ record["Device Status"] }}</td>
+                <td>{{ record["Port"] }}</td>
+                <td>{{ record["Port Status"] }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="5">No monitoring history available.</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    </div>
 
 </body>
 </html>

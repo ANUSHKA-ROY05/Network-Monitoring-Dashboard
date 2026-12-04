@@ -102,3 +102,26 @@ h1 {
     margin-bottom: 25px;
     font-size: 14px;
 }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+th {
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+tr:hover {
+    background-color: #f8fafc;
+}
