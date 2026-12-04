@@ -1,9 +1,10 @@
-# 
-
 import subprocess
 import platform
 import socket
 import time
+import csv
+import os
+from datetime import datetime
 
 # Devices to monitor
 devices = [
@@ -45,7 +46,51 @@ def check_port(ip, port):
     except socket.error:
         return "ERROR"
 
+def save_to_csv(results):
 
+    log_file = "logs/monitoring.csv"
+
+    # Create logs folder if it doesn't exist
+    os.makedirs("logs", exist_ok=True)
+
+    file_exists = os.path.exists(log_file)
+
+    with open(log_file, "a", newline="", encoding="utf-8") as file:
+
+        writer = csv.writer(file)
+
+        # Write headings only for a new/empty file
+        if not file_exists or os.path.getsize(log_file) == 0:
+            writer.writerow([
+                "Timestamp",
+                "IP Address",
+                "Device Status",
+                "Port",
+                "Port Status"
+            ])
+
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+        for device in results:
+
+            if device["ports"]:
+                for port in device["ports"]:
+                    writer.writerow([
+                        timestamp,
+                        device["ip"],
+                        device["status"],
+                        port["port"],
+                        port["status"]
+                    ])
+
+            else:
+                writer.writerow([
+                    timestamp,
+                    device["ip"],
+                    device["status"],
+                    "",
+                    ""
+                ])
 # Collect monitoring data for Flask
 def get_monitoring_data():
     results = []
@@ -70,7 +115,7 @@ def get_monitoring_data():
                 })
 
         results.append(device_data)
-
+    save_to_csv(results)
     return results
 
 
