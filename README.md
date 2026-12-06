@@ -1,6 +1,18 @@
 # Network Monitor Dashboard
 
+## Student Details
+- Name: Anushka Roy
+- Roll Number: 23105129025
+- Branch: Computer Science & Engineering
+- College: Katihar engineering college , katihar
+- Email: roy916968@gmail.com
+
+## Project Description
 A Python-based network monitoring application that checks device availability and TCP port status, and displays the results through a Flask web dashboard.
+
+
+
+
 
 ## Features
 
